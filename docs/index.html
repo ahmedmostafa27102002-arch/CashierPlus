@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Cashier Plus | كاشير بلس — تقفيل وإنشاء الفواتير بذكاء</title>
-  <meta name="description" content="تطبيق أندرويد مجاني ومفتوح المصدر لتقفيل وإنشاء الفواتير تلقائياً أو يدوياً مع قفل الأصناف، إعادة الموازنة، وحساب الضريبة." />
+  <meta name="description" content="تطبيق ويب وأندرويد مجاني ومفتوح المصدر لتقفيل وإنشاء الفواتير تلقائياً أو يدوياً مع تغيير الأصناف، قفل وتعديل الأسعار، وحساب الضريبة." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet" />
@@ -12,6 +12,7 @@
     :root {
       --bg-canvas: #f4f3ef;
       --bg-surface: #ffffff;
+      --bg-input: #f9fafb;
       --bg-receipt: #fffdf8;
       --ink-primary: #111827;
       --ink-secondary: #374151;
@@ -22,8 +23,12 @@
       --accent-emerald-soft: #ecfdf5;
       --accent-amber: #d97706;
       --accent-amber-soft: #fffbeb;
+      --accent-blue: #2563eb;
+      --accent-indigo: #4f46e5;
+      --accent-red: #dc2626;
       --radius-lg: 18px;
       --radius-md: 12px;
+      --shadow-card: 0 10px 28px -10px rgba(17, 24, 39, 0.08);
       --shadow-receipt: 0 22px 48px -14px rgba(17, 24, 39, 0.16), 0 4px 12px rgba(17, 24, 39, 0.06);
       --font-sans: 'Cairo', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Tahoma, sans-serif;
       --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
@@ -52,30 +57,31 @@
 
     :focus-visible {
       outline: 3px solid var(--accent-emerald-bright);
-      outline-offset: 3px;
+      outline-offset: 2px;
     }
 
     .container {
-      width: min(1140px, 92%);
+      width: min(1180px, 93%);
       margin-inline: auto;
     }
 
     /* Top Bar */
     .topbar {
-      padding-block: 1.25rem;
+      padding-block: 1rem;
       border-bottom: 1px solid var(--border-subtle);
-      background: rgba(244, 243, 239, 0.88);
+      background: rgba(244, 243, 239, 0.92);
       backdrop-filter: blur(8px);
       position: sticky;
       top: 0;
-      z-index: 20;
+      z-index: 30;
     }
 
     .topbar-inner {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 1rem;
+      gap: 0.75rem;
+      flex-wrap: wrap;
     }
 
     .brand {
@@ -83,28 +89,26 @@
       align-items: center;
       gap: 0.65rem;
       font-weight: 800;
-      font-size: 1.3rem;
-      letter-spacing: -0.01em;
+      font-size: 1.25rem;
     }
 
     .brand-mark {
-      width: 38px;
-      height: 38px;
+      width: 36px;
+      height: 36px;
       border-radius: 10px;
       background: var(--ink-primary);
       color: #fff;
       display: grid;
       place-items: center;
       font-family: var(--font-mono);
-      font-size: 1rem;
+      font-size: 0.95rem;
       font-weight: 600;
-      box-shadow: 0 4px 10px rgba(17, 24, 39, 0.18);
     }
 
     .badge-oss {
-      font-size: 0.78rem;
+      font-size: 0.75rem;
       font-weight: 700;
-      padding: 0.2rem 0.65rem;
+      padding: 0.15rem 0.6rem;
       border-radius: 999px;
       background: var(--accent-emerald-soft);
       color: var(--accent-emerald);
@@ -114,7 +118,8 @@
     .nav-actions {
       display: flex;
       align-items: center;
-      gap: 0.75rem;
+      gap: 0.6rem;
+      flex-wrap: wrap;
     }
 
     /* Buttons */
@@ -122,26 +127,28 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 0.55rem;
+      gap: 0.45rem;
       font-family: var(--font-sans);
       font-weight: 700;
-      font-size: 1rem;
-      padding: 0.8rem 1.45rem;
+      font-size: 0.95rem;
+      padding: 0.7rem 1.2rem;
       border-radius: var(--radius-md);
       border: 1px solid transparent;
       cursor: pointer;
-      transition: transform 0.16s ease, box-shadow 0.16s ease, background-color 0.16s ease;
+      transition: transform 0.15s ease, background-color 0.15s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
     }
 
     .btn-primary {
       background: var(--accent-emerald);
       color: #ffffff;
-      box-shadow: 0 10px 24px -6px rgba(5, 150, 105, 0.45);
     }
 
     .btn-primary:hover {
       background: #047857;
-      transform: translateY(-2px);
     }
 
     .btn-secondary {
@@ -152,85 +159,310 @@
 
     .btn-secondary:hover {
       border-color: var(--ink-primary);
-      transform: translateY(-1px);
+    }
+
+    .btn-indigo {
+      background: var(--accent-indigo);
+      color: #fff;
+    }
+
+    .btn-amber {
+      background: var(--accent-amber);
+      color: #fff;
+    }
+
+    .btn-blue {
+      background: var(--accent-blue);
+      color: #fff;
+    }
+
+    .btn-danger {
+      background: #fee2e2;
+      color: var(--accent-red);
+      border-color: #fecaca;
     }
 
     .btn-sm {
-      padding: 0.48rem 0.95rem;
-      font-size: 0.9rem;
+      padding: 0.42rem 0.85rem;
+      font-size: 0.86rem;
+      border-radius: 9px;
     }
 
-    /* Hero Section */
-    .hero {
-      padding-block: 3.5rem 4.5rem;
-      display: grid;
-      grid-template-columns: 1.1fr 0.9fr;
-      gap: 3rem;
+    .btn-block {
+      width: 100%;
+    }
+
+    /* Intro Hero Banner */
+    .intro-banner {
+      padding-block: 2rem 1.5rem;
+      display: flex;
       align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+      flex-wrap: wrap;
     }
 
-    .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      font-size: 0.88rem;
-      font-weight: 700;
-      color: var(--accent-amber);
-      background: var(--accent-amber-soft);
-      border: 1px solid rgba(217, 119, 6, 0.25);
-      padding: 0.3rem 0.85rem;
-      border-radius: 999px;
-      margin-bottom: 1.1rem;
-    }
-
-    .hero h1 {
-      font-size: clamp(2rem, 4.2vw, 3.2rem);
-      line-height: 1.22;
+    .intro-text h1 {
+      font-size: clamp(1.65rem, 3.3vw, 2.4rem);
+      line-height: 1.25;
       font-weight: 800;
-      margin-bottom: 1.1rem;
-      color: var(--ink-primary);
+      margin-bottom: 0.4rem;
     }
 
-    .hero h1 span {
+    .intro-text h1 span {
       color: var(--accent-emerald);
     }
 
-    .hero-lead {
+    .intro-text p {
+      color: var(--ink-secondary);
+      font-size: 1rem;
+      max-width: 65ch;
+    }
+
+    /* App Workspace Grid */
+    .workspace {
+      display: grid;
+      grid-template-columns: 1.12fr 0.88fr;
+      gap: 1.75rem;
+      align-items: start;
+      margin-bottom: 3.5rem;
+    }
+
+    .controls-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 1.15rem;
+    }
+
+    .panel {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 1.35rem;
+      box-shadow: var(--shadow-card);
+    }
+
+    .panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .panel-title {
       font-size: 1.12rem;
-      color: var(--ink-secondary);
-      margin-bottom: 1.85rem;
-      max-width: 56ch;
+      font-weight: 800;
+      color: var(--ink-primary);
     }
 
-    .hero-cta {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.85rem;
-      margin-bottom: 1.25rem;
+    .form-group {
+      margin-bottom: 0.85rem;
     }
 
-    .meta-strip {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 1.25rem;
+    .form-label {
+      display: block;
       font-size: 0.88rem;
-      color: var(--ink-muted);
-    }
-
-    .meta-strip strong {
+      font-weight: 700;
       color: var(--ink-secondary);
+      margin-bottom: 0.3rem;
     }
 
-    /* Interactive Thermal Receipt Anchor */
-    .receipt-wrapper {
-      position: relative;
+    .input,
+    .select {
+      width: 100%;
+      font-family: var(--font-sans);
+      font-size: 0.96rem;
+      padding: 0.65rem 0.85rem;
+      border-radius: 10px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-input);
+      color: var(--ink-primary);
+    }
+
+    .input.mono {
+      font-family: var(--font-mono);
+      font-weight: 600;
+    }
+
+    .row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem;
+    }
+
+    .row-3 {
+      display: grid;
+      grid-template-columns: 1.3fr 0.85fr 0.85fr 0.8fr;
+      gap: 0.6rem;
+    }
+
+    .tax-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      padding: 0.6rem 0.85rem;
+      border-radius: 10px;
+      margin-bottom: 0.85rem;
+    }
+
+    .tax-toggle {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+    }
+
+    .tax-toggle input {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--accent-emerald);
+    }
+
+    .tax-rate-input {
+      width: 82px;
+      text-align: center;
+      padding: 0.35rem 0.5rem;
+    }
+
+    /* Quick Catalog Chips */
+    .chips-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-top: 0.45rem;
+    }
+
+    .chip {
+      font-family: var(--font-sans);
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 0.22rem 0.65rem;
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+      background: #fff;
+      color: var(--ink-secondary);
+      cursor: pointer;
+    }
+
+    .chip:hover {
+      border-color: var(--accent-emerald);
+      color: var(--accent-emerald);
+      background: var(--accent-emerald-soft);
+    }
+
+    /* Interactive Items List */
+    .bill-items-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .empty-box {
+      text-align: center;
+      padding: 1.25rem;
+      color: var(--ink-muted);
+      font-size: 0.92rem;
+      background: var(--bg-input);
+      border-radius: 10px;
+      border: 1px dashed var(--border-subtle);
+    }
+
+    .bill-item-card {
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 0.8rem 0.95rem;
+    }
+
+    .bill-item-card.locked {
+      background: var(--accent-amber-soft);
+      border-color: rgba(217, 119, 6, 0.35);
+    }
+
+    .item-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 0.3rem;
+    }
+
+    .item-title {
+      font-weight: 800;
+      font-size: 1rem;
+    }
+
+    .item-total-badge {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      color: var(--accent-emerald);
+      font-size: 0.96rem;
+    }
+
+    .item-sub {
+      font-size: 0.86rem;
+      color: var(--ink-secondary);
+      margin-bottom: 0.6rem;
+    }
+
+    .item-actions {
+      display: flex;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+    }
+
+    .item-edit-inline {
+      display: grid;
+      grid-template-columns: 1fr 1fr 0.9fr auto;
+      gap: 0.45rem;
+      margin-top: 0.65rem;
+      padding-top: 0.65rem;
+      border-top: 1px dashed var(--border-subtle);
+    }
+
+    /* Alert Toast */
+    .alert-box {
+      display: none;
+      padding: 0.7rem 0.95rem;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      margin-bottom: 0.85rem;
+    }
+
+    .alert-box.error {
+      display: block;
+      background: #fef2f2;
+      color: var(--accent-red);
+      border: 1px solid #fecaca;
+    }
+
+    .alert-box.success {
+      display: block;
+      background: var(--accent-emerald-soft);
+      color: var(--accent-emerald);
+      border: 1px solid rgba(5, 150, 105, 0.3);
+    }
+
+    /* Sticky Thermal Receipt Output */
+    .receipt-sticky {
+      position: sticky;
+      top: 5.2rem;
     }
 
     .receipt-paper {
       background: var(--bg-receipt);
       border-inline: 1px solid var(--border-subtle);
       box-shadow: var(--shadow-receipt);
-      padding: 1.6rem 1.5rem;
+      padding: 1.6rem 1.45rem;
       position: relative;
     }
 
@@ -256,251 +488,107 @@
                         linear-gradient(-45deg, transparent 50%, var(--bg-receipt) 50%);
     }
 
-    .receipt-header {
+    .receipt-head {
       text-align: center;
       border-bottom: 2px dashed var(--border-subtle);
-      padding-bottom: 0.9rem;
+      padding-bottom: 0.85rem;
       margin-bottom: 1rem;
     }
 
-    .receipt-title {
+    .receipt-head h2 {
+      font-size: 1.2rem;
       font-weight: 800;
-      font-size: 1.15rem;
-      letter-spacing: 0.02em;
     }
 
-    .receipt-sub {
+    .receipt-head p {
       font-size: 0.82rem;
       color: var(--ink-muted);
     }
 
-    .sim-controls {
-      display: flex;
-      gap: 0.5rem;
-      margin-bottom: 1rem;
-    }
-
-    .sim-input {
-      flex: 1;
-      font-family: var(--font-mono);
-      font-size: 0.98rem;
-      font-weight: 600;
-      padding: 0.55rem 0.75rem;
-      border: 1px solid var(--border-subtle);
-      border-radius: 8px;
-      background: #fff;
-      color: var(--ink-primary);
-      min-width: 0;
-    }
-
-    .sim-btn {
+    .receipt-pre {
       font-family: var(--font-sans);
-      font-weight: 700;
-      font-size: 0.88rem;
-      padding: 0.55rem 0.95rem;
-      border-radius: 8px;
-      border: none;
-      background: var(--ink-primary);
-      color: #fff;
-      cursor: pointer;
-      white-space: nowrap;
-    }
-
-    .sim-btn:hover {
-      background: #1f2937;
-    }
-
-    .sim-hint {
-      font-size: 0.78rem;
-      color: var(--ink-muted);
-      margin-bottom: 0.65rem;
-    }
-
-    .receipt-items {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 0.55rem;
-      margin-bottom: 1rem;
-    }
-
-    .receipt-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.5rem;
-      padding: 0.55rem 0.65rem;
-      border-radius: 8px;
       background: rgba(17, 24, 39, 0.03);
-      border: 1px solid transparent;
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 1rem;
+      white-space: pre-wrap;
+      font-size: 0.92rem;
+      line-height: 1.7;
+      max-height: 430px;
+      overflow-y: auto;
+      margin-bottom: 1rem;
     }
 
-    .receipt-row.is-locked {
-      background: var(--accent-amber-soft);
-      border-color: rgba(217, 119, 6, 0.3);
+    .receipt-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.65rem;
     }
 
-    .row-info {
-      display: flex;
-      flex-direction: column;
-    }
-
-    .row-name {
-      font-weight: 700;
-      font-size: 0.94rem;
-    }
-
-    .row-meta {
-      font-size: 0.8rem;
-      color: var(--ink-muted);
-      font-family: var(--font-mono);
-      direction: ltr;
-      text-align: right;
-    }
-
-    .row-right {
-      display: flex;
+    /* Catalog Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(17, 24, 39, 0.55);
+      display: none;
       align-items: center;
-      gap: 0.55rem;
+      justify-content: center;
+      padding: 1rem;
+      z-index: 50;
     }
 
-    .row-total {
-      font-family: var(--font-mono);
-      font-weight: 600;
-      font-size: 0.92rem;
-      color: var(--accent-emerald);
-    }
-
-    .lock-btn {
-      background: #fff;
-      border: 1px solid var(--border-subtle);
-      border-radius: 6px;
-      padding: 0.22rem 0.48rem;
-      font-size: 0.78rem;
-      cursor: pointer;
-      font-family: var(--font-sans);
-      font-weight: 700;
-    }
-
-    .receipt-totals {
-      border-top: 2px dashed var(--border-subtle);
-      padding-top: 0.85rem;
+    .modal-backdrop.open {
       display: flex;
-      flex-direction: column;
-      gap: 0.3rem;
-      font-size: 0.92rem;
     }
 
-    .total-line {
-      display: flex;
-      justify-content: space-between;
-      color: var(--ink-secondary);
-    }
-
-    .total-line.grand {
-      font-weight: 800;
-      font-size: 1.08rem;
-      color: var(--ink-primary);
-      margin-top: 0.25rem;
-    }
-
-    .mono {
-      font-family: var(--font-mono);
-    }
-
-    /* Features Grid */
-    .section {
-      padding-block: 3.5rem;
-    }
-
-    .section-head {
-      margin-bottom: 2rem;
-    }
-
-    .section-head h2 {
-      font-size: clamp(1.55rem, 3vw, 2.15rem);
-      font-weight: 800;
-      margin-bottom: 0.4rem;
-    }
-
-    .section-head p {
-      color: var(--ink-secondary);
-    }
-
-    .features-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 1.25rem;
-    }
-
-    .feature-card {
+    .modal-card {
       background: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
       border-radius: var(--radius-lg);
+      width: min(560px, 100%);
+      max-height: 88vh;
+      overflow-y: auto;
       padding: 1.5rem;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
     }
 
-    .feature-icon {
-      width: 44px;
-      height: 44px;
-      border-radius: 11px;
-      background: var(--accent-emerald-soft);
-      color: var(--accent-emerald);
-      display: grid;
-      place-items: center;
-      font-size: 1.3rem;
-      margin-bottom: 0.9rem;
+    .catalog-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-block: 0.85rem;
+      font-size: 0.92rem;
     }
 
-    .feature-card h3 {
-      font-size: 1.12rem;
-      font-weight: 800;
-      margin-bottom: 0.45rem;
+    .catalog-table th,
+    .catalog-table td {
+      text-align: right;
+      padding: 0.5rem 0.4rem;
+      border-bottom: 1px solid var(--border-subtle);
     }
 
-    .feature-card p {
-      font-size: 0.94rem;
-      color: var(--ink-secondary);
-    }
-
-    /* Developer & Download Banner */
+    /* Bottom Info Grid */
     .bottom-grid {
       display: grid;
-      grid-template-columns: 1.2fr 0.8fr;
+      grid-template-columns: 1.15fr 0.85fr;
       gap: 1.5rem;
-      margin-bottom: 4rem;
+      margin-bottom: 3.5rem;
     }
 
-    .card-panel {
-      background: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-lg);
-      padding: 1.85rem;
-    }
-
-    .card-panel.dark {
+    .dark-card {
       background: var(--ink-primary);
-      color: #ffffff;
-      border-color: var(--ink-primary);
+      color: #fff;
     }
 
-    .card-panel.dark p {
+    .dark-card p {
       color: #d1d5db;
-    }
-
-    .card-panel h3 {
-      font-size: 1.35rem;
-      font-weight: 800;
-      margin-bottom: 0.6rem;
     }
 
     .contact-list {
       list-style: none;
-      margin-top: 1rem;
+      margin-top: 0.75rem;
       display: flex;
       flex-direction: column;
-      gap: 0.65rem;
-      font-size: 0.96rem;
+      gap: 0.5rem;
+      font-size: 0.95rem;
     }
 
     .contact-list a {
@@ -508,31 +596,27 @@
       font-weight: 700;
     }
 
-    .contact-list a:hover {
-      text-decoration: underline;
-    }
-
     footer {
       border-top: 1px solid var(--border-subtle);
-      padding-block: 1.5rem;
+      padding-block: 1.4rem;
       text-align: center;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       color: var(--ink-muted);
     }
 
-    @media (max-width: 860px) {
-      .hero,
+    @media (max-width: 920px) {
+      .workspace,
       .bottom-grid {
         grid-template-columns: 1fr;
       }
-      .hero {
-        padding-block: 2.2rem 3rem;
+      .receipt-sticky {
+        position: static;
       }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .btn {
-        transition: none;
+      .row-3 {
+        grid-template-columns: 1fr 1fr;
+      }
+      .item-edit-inline {
+        grid-template-columns: 1fr 1fr;
       }
     }
   </style>
@@ -543,149 +627,237 @@
     <div class="container topbar-inner">
       <div class="brand">
         <span class="brand-mark">C+</span>
-        <span>Cashier Plus</span>
-        <span class="badge-oss">مفتوح المصدر</span>
+        <span>Cashier Plus | كاشير بلس</span>
+        <span class="badge-oss">مجاني ومفتوح المصدر</span>
       </div>
-      <nav class="nav-actions" aria-label="روابط سريعة">
-        <a class="btn btn-secondary btn-sm" href="https://github.com/ahmedmostafa27102002-arch/CashierPlus" target="_blank" rel="noopener">
-          الكود المصدري (GitHub)
-        </a>
+      <nav class="nav-actions" aria-label="الإجراءات العلوية">
+        <button type="button" class="btn btn-indigo btn-sm" id="btnOpenCatalog">
+          📦 الكتالوج والأسعار
+        </button>
+        <button type="button" class="btn btn-danger btn-sm" id="btnClearAll">
+          🗑️ فاتورة جديدة
+        </button>
         <a class="btn btn-primary btn-sm" href="https://github.com/ahmedmostafa27102002-arch/CashierPlus/releases/download/v1.0.0/CashierPlus-v1.0.0.apk">
-          تحميل APK
+          📲 تحميل تطبيق الأندرويد (APK)
         </a>
       </nav>
     </div>
   </header>
 
   <main class="container">
-    <section class="hero">
-      <div>
-        <span class="eyebrow">✨ الإصدار v1.0.0 متاح الآن مجاناً للأندرويد</span>
-        <h1>قفّل فاتورتك في ثانية <span>من الإجمالي للأصناف</span> بضغطة واحدة.</h1>
-        <p class="hero-lead">
-          تطبيق <strong>كاشير بلس (Cashier Plus)</strong> يوزّع أي مبلغ مستهدف تلقائياً على الأصناف بكميات وأسعار منطقية، مع إمكانية قفل أو تعديل أي صنف وإعادة موازنة الباقي فوراً دون أن يختل الإجمالي أو الضريبة.
-        </p>
-
-        <div class="hero-cta">
-          <a class="btn btn-primary" href="https://github.com/ahmedmostafa27102002-arch/CashierPlus/releases/download/v1.0.0/CashierPlus-v1.0.0.apk">
-            📲 تحميل التطبيق للأندرويد (APK)
-          </a>
-          <a class="btn btn-secondary" href="https://github.com/ahmedmostafa27102002-arch/CashierPlus/releases/tag/v1.0.0" target="_blank" rel="noopener">
-            صفحة الإصدار v1.0.0
-          </a>
-        </div>
-
-        <div class="meta-strip">
-          <span><strong>الحجم:</strong> ~7.3 MB</span>
-          <span><strong>النظام:</strong> Android 7.0+</span>
-          <span><strong>الرخصة:</strong> MIT مجاني ومفتوح المصدر</span>
-        </div>
+    <section class="intro-banner">
+      <div class="intro-text">
+        <h1>استخدم <span>كاشير بلس</span> مباشرة من المتصفح أو حمّل تطبيق الأندرويد</h1>
+        <p>اكتب المبلغ والأصناف اللي عايزها (أو اختارها بضغطة)، عدّل أو اقفل أي صنف، وانسخ أو شارك الفاتورة فوراً.</p>
       </div>
+    </section>
 
-      <!-- Interactive Live Receipt Preview -->
-      <div class="receipt-wrapper" aria-label="معاينة تفاعلية للفاتورة">
-        <div class="receipt-paper">
-          <div class="receipt-header">
-            <div class="receipt-title">🧾 معاينة حية — فاتورة كاشير بلس</div>
-            <div class="receipt-sub">جرّب تغيير المبلغ أو قفل صنف (🔒) مباشرة هنا</div>
+    <div id="alertBox" class="alert-box" role="status" aria-live="polite"></div>
+
+    <section class="workspace" aria-label="مساحة عمل الفاتورة">
+      <!-- Right Column: Controls -->
+      <div class="controls-stack">
+
+        <!-- 1. Auto Bill Generation Card -->
+        <div class="panel">
+          <div class="panel-header">
+            <h2 class="panel-title">🪄 التقفيل التلقائي وإعدادات الضريبة</h2>
           </div>
 
-          <form class="sim-controls" id="simForm">
+          <div class="tax-bar">
+            <label class="tax-toggle">
+              <input type="checkbox" id="chkTax" checked />
+              <span>تفعيل الضريبة (%)</span>
+            </label>
             <input
-              id="simTarget"
-              class="sim-input"
               type="number"
-              min="50"
-              max="1000000"
-              step="10"
-              value="5000"
-              aria-label="المبلغ النهائي المطلوب"
+              id="inputTaxRate"
+              class="input mono tax-rate-input"
+              min="0"
+              max="100"
+              step="0.5"
+              value="14"
+              aria-label="نسبة الضريبة"
             />
-            <button type="submit" class="sim-btn">توزيع تلقائي ⚡</button>
+          </div>
+
+          <form id="autoForm">
+            <div class="form-group">
+              <label class="form-label" for="inputTargetAmount">المبلغ النهائي المطلوب (ج.م)</label>
+              <input
+                id="inputTargetAmount"
+                type="number"
+                class="input mono"
+                min="1"
+                step="any"
+                placeholder="مثال: 5000"
+                value="5000"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="inputAutoItems">الأصناف المطلوبة (افصل بينها بفاصلة ، أو اضغط على الأصناف بالأسفل لإضافتها)</label>
+              <input
+                id="inputAutoItems"
+                type="text"
+                class="input"
+                placeholder="مثال: شاي، سكر، زيت، بسكويت"
+                value="سكر، شاي، زيت، بسكويت"
+              />
+              <div class="chips-wrap" id="catalogChips" aria-label="أصناف سريعة من الكتالوج"></div>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-block">
+              ⚡ إنشاء / إعادة توزيع الفاتورة تلقائياً
+            </button>
           </form>
+        </div>
 
-          <div class="sim-hint" id="simStatus">اضغط على 🔓 بجانب أي صنف لتثبيته أثناء إعادة التوزيع:</div>
+        <!-- 2. Interactive Bill Items Card -->
+        <div class="panel">
+          <div class="panel-header">
+            <h2 class="panel-title">📋 أصناف الفاتورة الحالية</h2>
+            <span style="font-size: 0.82rem; color: var(--ink-muted);" id="itemsCountBadge">0 أصناف</span>
+          </div>
 
-          <ul class="receipt-items" id="simItemsList"></ul>
+          <div id="emptyItemsMsg" class="empty-box">
+            لا توجد أصناف بعد. أنشئ فاتورة تلقائية بالأعلى أو أضف أصنافاً يدوياً بالأسفل.
+          </div>
 
-          <div class="receipt-totals">
-            <div class="total-line">
-              <span>إجمالي (بدون ضريبة):</span>
-              <span class="mono" id="simSubtotal">0.00</span>
+          <ul class="bill-items-list" id="billItemsList"></ul>
+        </div>
+
+        <!-- 3. Manual Item Entry Card -->
+        <div class="panel">
+          <div class="panel-header">
+            <h2 class="panel-title">✍️ إضافة صنف يدوياً للفاتورة</h2>
+          </div>
+
+          <form id="manualForm">
+            <div class="row-3" style="margin-bottom: 0.85rem;">
+              <div>
+                <label class="form-label" for="manualName">اسم الصنف</label>
+                <input id="manualName" type="text" class="input" placeholder="مثال: مكرونة" required />
+              </div>
+              <div>
+                <label class="form-label" for="manualQty">الكمية</label>
+                <input id="manualQty" type="number" step="any" min="0.01" class="input mono" placeholder="2" required />
+              </div>
+              <div>
+                <label class="form-label" for="manualPrice">السعر</label>
+                <input id="manualPrice" type="number" step="any" min="0.01" class="input mono" placeholder="25" required />
+              </div>
+              <div>
+                <label class="form-label" for="manualUnit">الوحدة</label>
+                <select id="manualUnit" class="select">
+                  <option value="عدد">عدد</option>
+                  <option value="قطعة">قطعة</option>
+                  <option value="كجم">كجم</option>
+                  <option value="لتر">لتر</option>
+                </select>
+              </div>
             </div>
-            <div class="total-line">
-              <span>الضريبة (14%):</span>
-              <span class="mono" id="simTax">0.00</span>
-            </div>
-            <div class="total-line grand">
-              <span>الإجمالي النهائي:</span>
-              <span class="mono" id="simGrand">0.00 ج.م</span>
-            </div>
+
+            <button type="submit" class="btn btn-secondary btn-block">
+              ➕ إضافة الصنف للفاتورة
+            </button>
+          </form>
+        </div>
+
+      </div>
+
+      <!-- Left Column: Live Receipt Output -->
+      <aside class="receipt-sticky" aria-label="شاشة الفاتورة النهائية">
+        <div class="receipt-paper">
+          <div class="receipt-head">
+            <h2>🧾 شاشة الفاتورة النهائية</h2>
+            <p>جاهزة للنسخ أو المشاركة عبر واتساب</p>
+          </div>
+
+          <pre class="receipt-pre" id="receiptOutput">أضف أصنافاً لتبدأ...</pre>
+
+          <div class="receipt-actions">
+            <button type="button" class="btn btn-amber" id="btnCopyReceipt">
+              نسخ الفاتورة 📋
+            </button>
+            <button type="button" class="btn btn-blue" id="btnShareReceipt">
+              مشاركة واتساب 📤
+            </button>
           </div>
         </div>
-      </div>
+      </aside>
     </section>
 
-    <section class="section" aria-labelledby="features-heading">
-      <div class="section-head">
-        <h2 id="features-heading">كل ما تحتاجه لإعداد الفاتورة بسرعة ودقة</h2>
-        <p>مصمم ليكون خفيفاً، سريعاً، ويعمل بالكامل بدون إنترنت.</p>
-      </div>
-
-      <div class="features-grid">
-        <article class="feature-card">
-          <div class="feature-icon">🪄</div>
-          <h3>التقفيل التلقائي الذكي</h3>
-          <p>أدخل المبلغ النهائي والأصناف، وسيقوم التطبيق بحساب الكميات والأسعار مع احترام وحدات العدد والوزن واللتر.</p>
-        </article>
-
-        <article class="feature-card">
-          <div class="feature-icon">🔒</div>
-          <h3>قفل الأصناف وإعادة الموازنة</h3>
-          <p>عدّل أي صنف أو اقفله من القائمة التفاعلية، وسيعيد التطبيق توزيع المتبقي تلقائياً على باقي الأصناف المفتوحة.</p>
-        </article>
-
-        <article class="feature-card">
-          <div class="feature-icon">📦</div>
-          <h3>كتالوج محلي قابل للتخصيص</h3>
-          <p>احفظ أصنافك وأسعارها ووحداتها الافتراضية على جهازك لاستخدامها مباشرة في الفواتير القادمة.</p>
-        </article>
-
-        <article class="feature-card">
-          <div class="feature-icon">📤</div>
-          <h3>ضريبة مرنة ونسخ ومشاركة</h3>
-          <p>تحكم في تفعيل الضريبة أو تغيير نسبتها في أي لحظة، وانسخ الفاتورة أو شاركها فوراً عبر واتساب.</p>
-        </article>
-      </div>
-    </section>
-
-    <section class="bottom-grid" aria-label="التحميل والتواصل">
-      <div class="card-panel dark">
-        <h3>جاهز لتجربة كاشير بلس؟</h3>
-        <p style="margin-bottom: 1.35rem;">
-          حمّل ملف الـ APK الرسمي مباشرة من GitHub Releases وثبّته على هاتفك الأندرويد في ثوانٍ، أو تصفّح الكود المصدري وساهم في تطويره.
+    <!-- Download APK & Developer Info -->
+    <section class="bottom-grid" aria-label="تحميل التطبيق ومعلومات المطور">
+      <div class="panel dark-card">
+        <h3 style="font-size: 1.3rem; font-weight: 800; margin-bottom: 0.5rem;">📲 حمّل تطبيق الأندرويد (يعمل بدون إنترنت)</h3>
+        <p style="margin-bottom: 1.2rem;">
+          تقدر تستخدم الموقع هنا مباشرة في أي وقت، أو تحمّل نسخة الأندرويد الأصلية (APK) بحجم 7.3 ميجابايت فقط لتشتغل معاك أوفلاين بالكامل.
         </p>
-        <div class="hero-cta" style="margin-bottom: 0;">
+        <div class="nav-actions">
           <a class="btn btn-primary" href="https://github.com/ahmedmostafa27102002-arch/CashierPlus/releases/download/v1.0.0/CashierPlus-v1.0.0.apk">
             ⬇️ تحميل CashierPlus-v1.0.0.apk
           </a>
           <a class="btn btn-secondary" href="https://github.com/ahmedmostafa27102002-arch/CashierPlus" target="_blank" rel="noopener">
-            ⭐ مستودع GitHub
+            ⭐ الكود المصدري على GitHub
           </a>
         </div>
       </div>
 
-      <div class="card-panel">
-        <h3>👨‍💻 عن المطور والتواصل</h3>
-        <p>تم تطوير هذا المشروع ونشره كمصدر مفتوح لخدمة المجتمع.</p>
+      <div class="panel">
+        <h3 style="font-size: 1.2rem; font-weight: 800; margin-bottom: 0.4rem;">👨‍💻 عن المطور والتواصل</h3>
+        <p style="color: var(--ink-secondary); font-size: 0.92rem;">تطبيق مجاني ومفتوح المصدر (MIT License).</p>
         <ul class="contact-list">
           <li><strong>الاسم:</strong> Ahmed Mostafa</li>
           <li><strong>البريد الإلكتروني:</strong> <a href="mailto:ahmedmostafa27102002@gmail.com">ahmedmostafa27102002@gmail.com</a></li>
-          <li><strong>الهاتف:</strong> <a href="tel:01143861773" class="mono">01143861773</a></li>
+          <li><strong>الهاتف:</strong> <a href="tel:01143861773" style="font-family: var(--font-mono);">01143861773</a></li>
         </ul>
       </div>
     </section>
   </main>
+
+  <!-- Catalog Modal -->
+  <div class="modal-backdrop" id="catalogModal" role="dialog" aria-modal="true" aria-labelledby="catalogModalTitle">
+    <div class="modal-card">
+      <div class="panel-header">
+        <h3 class="panel-title" id="catalogModalTitle">📦 إدارة كتالوج الأصناف والأسعار</h3>
+        <button type="button" class="btn btn-secondary btn-sm" id="btnCloseCatalog">إغلاق ✕</button>
+      </div>
+      <p style="font-size: 0.88rem; color: var(--ink-secondary); margin-bottom: 0.8rem;">
+        الأصناف المحفوظة هنا تُستخدم أسعارها ووحداتها تلقائياً عند التقفيل التلقائي، وتظهر كأزرار سريعة تحت خانة الأصناف.
+      </p>
+
+      <form id="catalogAddForm" class="row-3" style="margin-bottom: 0.9rem;">
+        <input id="catName" type="text" class="input" placeholder="اسم الصنف" required />
+        <input id="catPrice" type="number" step="any" min="0.01" class="input mono" placeholder="السعر" required />
+        <select id="catUnit" class="select">
+          <option value="كجم">كجم</option>
+          <option value="لتر">لتر</option>
+          <option value="عدد">عدد</option>
+          <option value="قطعة">قطعة</option>
+        </select>
+        <button type="submit" class="btn btn-primary btn-sm">حفظ ➕</button>
+      </form>
+
+      <table class="catalog-table">
+        <thead>
+          <tr>
+            <th>الصنف</th>
+            <th>السعر الافتراضي</th>
+            <th>الوحدة</th>
+            <th>إجراء</th>
+          </tr>
+        </thead>
+        <tbody id="catalogTableBody"></tbody>
+      </table>
+
+      <div style="display: flex; justify-content: flex-end; margin-top: 0.75rem;">
+        <button type="button" class="btn btn-danger btn-sm" id="btnResetCatalog">استعادة الكتالوج الافتراضي</button>
+      </div>
+    </div>
+  </div>
 
   <footer>
     <div class="container">
@@ -695,119 +867,508 @@
 
   <script>
     (function () {
-      const TAX_RATE = 0.14;
-      let items = [
-        { name: 'سكر', basePrice: 35, unit: 'كجم', integer: false, qty: 1, price: 35, locked: false },
-        { name: 'شاي', basePrice: 150, unit: 'كجم', integer: false, qty: 1, price: 150, locked: false },
-        { name: 'زيت', basePrice: 60, unit: 'لتر', integer: false, qty: 1, price: 60, locked: false },
-        { name: 'بسكويت', basePrice: 5, unit: 'عدد', integer: true, qty: 1, price: 5, locked: false }
-      ];
+      const STORAGE_KEY = 'cashier_plus_catalog_v1';
+      const DEFAULT_CATALOG = {
+        'سكر': { price: 35.0, unit: 'كجم' },
+        'شاي': { price: 150.0, unit: 'كجم' },
+        'ارز': { price: 30.0, unit: 'كجم' },
+        'مكرونة': { price: 25.0, unit: 'كجم' },
+        'زيت': { price: 60.0, unit: 'لتر' },
+        'بسكويت': { price: 5.0, unit: 'عدد' },
+        'مكنسة يد': { price: 45.0, unit: 'عدد' },
+        'صابون': { price: 15.0, unit: 'عدد' },
+        'مياه': { price: 5.0, unit: 'عدد' }
+      };
 
-      const form = document.getElementById('simForm');
-      const targetInput = document.getElementById('simTarget');
-      const listEl = document.getElementById('simItemsList');
-      const statusEl = document.getElementById('simStatus');
-      const subEl = document.getElementById('simSubtotal');
-      const taxEl = document.getElementById('simTax');
-      const grandEl = document.getElementById('simGrand');
+      let catalog = loadCatalog();
+      let billItems = [];
+      let targetAmountGlobal = 0;
+      let editingIndex = -1;
 
-      function distribute(targetAmount) {
-        if (!Number.isFinite(targetAmount) || targetAmount <= 0) return;
-        const targetSubtotal = targetAmount / (1 + TAX_RATE);
-        const lockedTotal = items.filter(i => i.locked).reduce((s, i) => s + i.qty * i.price, 0);
-        const unlocked = items.filter(i => !i.locked);
+      // Elements
+      const alertBox = document.getElementById('alertBox');
+      const chkTax = document.getElementById('chkTax');
+      const inputTaxRate = document.getElementById('inputTaxRate');
+      const autoForm = document.getElementById('autoForm');
+      const inputTargetAmount = document.getElementById('inputTargetAmount');
+      const inputAutoItems = document.getElementById('inputAutoItems');
+      const catalogChips = document.getElementById('catalogChips');
+      const billItemsList = document.getElementById('billItemsList');
+      const emptyItemsMsg = document.getElementById('emptyItemsMsg');
+      const itemsCountBadge = document.getElementById('itemsCountBadge');
+      const manualForm = document.getElementById('manualForm');
+      const manualName = document.getElementById('manualName');
+      const manualQty = document.getElementById('manualQty');
+      const manualPrice = document.getElementById('manualPrice');
+      const manualUnit = document.getElementById('manualUnit');
+      const receiptOutput = document.getElementById('receiptOutput');
+      const btnCopyReceipt = document.getElementById('btnCopyReceipt');
+      const btnShareReceipt = document.getElementById('btnShareReceipt');
+      const btnClearAll = document.getElementById('btnClearAll');
 
-        if (unlocked.length === 0) {
-          statusEl.textContent = 'كل الأصناف مقفولة حالياً — افتح صنفاً واحداً على الأقل لإعادة التوزيع.';
-          render();
-          return;
+      // Catalog modal elements
+      const catalogModal = document.getElementById('catalogModal');
+      const btnOpenCatalog = document.getElementById('btnOpenCatalog');
+      const btnCloseCatalog = document.getElementById('btnCloseCatalog');
+      const catalogAddForm = document.getElementById('catalogAddForm');
+      const catName = document.getElementById('catName');
+      const catPrice = document.getElementById('catPrice');
+      const catUnit = document.getElementById('catUnit');
+      const catalogTableBody = document.getElementById('catalogTableBody');
+      const btnResetCatalog = document.getElementById('btnResetCatalog');
+
+      function loadCatalog() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return JSON.parse(JSON.stringify(DEFAULT_CATALOG));
+          const parsed = JSON.parse(raw);
+          return Object.keys(parsed).length ? parsed : JSON.parse(JSON.stringify(DEFAULT_CATALOG));
+        } catch (_) {
+          return JSON.parse(JSON.stringify(DEFAULT_CATALOG));
         }
-
-        let remaining = targetSubtotal - lockedTotal;
-        if (remaining <= 1) {
-          statusEl.textContent = 'قيمة الأصناف المقفولة أكبر من المبلغ المستهدف! زد المبلغ أو افتح صنفاً.';
-          return;
-        }
-
-        statusEl.textContent = 'اضغط على 🔓 بجانب أي صنف لتثبيته أثناء إعادة التوزيع:';
-
-        for (let idx = 0; idx < unlocked.length - 1; idx++) {
-          const item = unlocked[idx];
-          const left = unlocked.length - idx;
-          const avg = remaining / left;
-          const factor = 0.65 + Math.random() * 0.5;
-          const budget = Math.min(Math.max(avg * factor, avg * 0.4), Math.min(avg * 1.18, remaining * 0.7));
-
-          if (item.integer) {
-            item.qty = Math.max(1, Math.round(budget / item.basePrice));
-            item.price = Math.floor((budget / item.qty) * 100) / 100 || (budget / item.qty);
-          } else {
-            item.price = item.basePrice;
-            item.qty = Math.floor((budget / item.price) * 100) / 100 || (budget / item.price);
-          }
-          remaining -= item.qty * item.price;
-        }
-
-        const last = unlocked[unlocked.length - 1];
-        if (last.integer) {
-          last.qty = Math.max(1, Math.round(remaining / last.basePrice));
-          last.price = remaining / last.qty;
-        } else {
-          last.price = last.basePrice;
-          last.qty = remaining / last.price;
-        }
-
-        render();
       }
 
-      function render() {
-        listEl.innerHTML = '';
-        let subtotal = 0;
+      function saveCatalog() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(catalog));
+        } catch (_) {}
+        renderCatalogChips();
+        renderCatalogTable();
+      }
 
-        items.forEach((item, index) => {
-          const lineTotal = item.qty * item.price;
-          subtotal += lineTotal;
+      function showAlert(msg, type) {
+        alertBox.textContent = msg;
+        alertBox.className = 'alert-box ' + type;
+        clearTimeout(showAlert._t);
+        showAlert._t = setTimeout(() => {
+          alertBox.className = 'alert-box';
+        }, 4000);
+      }
 
-          const li = document.createElement('li');
-          li.className = 'receipt-row' + (item.locked ? ' is-locked' : '');
+      function isIntegerUnit(unit) {
+        return unit === 'عدد' || unit === 'قطعة';
+      }
 
-          const qtyStr = item.integer ? item.qty.toFixed(0) : item.qty.toFixed(2);
-          li.innerHTML = `
-            <div class="row-info">
-              <span class="row-name">${item.name} ${item.locked ? '🔒' : ''}</span>
-              <span class="row-meta">${qtyStr} ${item.unit} × ${item.price.toFixed(2)}</span>
-            </div>
-            <div class="row-right">
-              <span class="row-total">${lineTotal.toFixed(2)}</span>
-              <button type="button" class="lock-btn" data-idx="${index}" aria-label="قفل أو فتح ${item.name}">
-                ${item.locked ? '🔒 مقفول' : '🔓 قفل'}
-              </button>
-            </div>
-          `;
-          listEl.appendChild(li);
+      function floor2(val) {
+        return Math.floor(val * 100) / 100;
+      }
+
+      function parseItemNames(raw) {
+        return raw
+          .replace(/،/g, ',')
+          .split(',')
+          .map(s => s.trim())
+          .filter(Boolean);
+      }
+
+      function getTaxRate() {
+        if (!chkTax.checked) return 0;
+        const pct = parseFloat(inputTaxRate.value);
+        if (!Number.isFinite(pct) || pct < 0 || pct > 100) return 0.14;
+        return pct / 100;
+      }
+
+      function allocateItem(item, budget, roundDown) {
+        const entry = catalog[item.name];
+        const basePrice = (entry && entry.price > 0) ? entry.price : (item.price > 0 ? item.price : 10);
+        if (isIntegerUnit(item.unit)) {
+          const qty = Math.max(1, Math.round(budget / basePrice));
+          const rawPrice = budget / qty;
+          const price = roundDown ? (floor2(rawPrice) > 0 ? floor2(rawPrice) : rawPrice) : rawPrice;
+          return Object.assign({}, item, { qty, price });
+        } else {
+          const price = basePrice;
+          const rawQty = budget / price;
+          const qty = roundDown ? (floor2(rawQty) > 0 ? floor2(rawQty) : rawQty) : rawQty;
+          return Object.assign({}, item, { qty, price });
+        }
+      }
+
+      function distributeBudget(unlockedItems, totalBudget) {
+        if (!Number.isFinite(totalBudget) || totalBudget <= 0) {
+          return { error: 'المبلغ المتاح للتوزيع غير صالح' };
+        }
+        let remaining = totalBudget;
+        const result = [];
+
+        for (let i = 0; i < unlockedItems.length - 1; i++) {
+          const item = unlockedItems[i];
+          const itemsLeft = unlockedItems.length - i;
+          const avg = remaining / itemsLeft;
+          const factor = 0.6 + Math.random() * 0.6;
+          const minB = avg * 0.4;
+          const maxB = Math.min(avg * 1.2, remaining * 0.7);
+          const itemBudget = Math.min(Math.max(avg * factor, minB), maxB);
+
+          let allocated = allocateItem(item, itemBudget, true);
+          const cost = allocated.qty * allocated.price;
+          if (!(cost > 0 && cost < remaining)) {
+            allocated = allocateItem(item, itemBudget, false);
+          }
+          remaining -= allocated.qty * allocated.price;
+          result.push(allocated);
+        }
+
+        const last = unlockedItems[unlockedItems.length - 1];
+        result.push(allocateItem(last, remaining, false));
+        return { items: result };
+      }
+
+      function generateAutoBill(targetAmount, rawNames) {
+        if (!Number.isFinite(targetAmount) || targetAmount <= 0) {
+          return showAlert('أدخل مبلغاً صحيحاً أكبر من صفر', 'error');
+        }
+        let names = rawNames.length ? rawNames : ['سكر', 'شاي', 'مياه', 'بسكويت'];
+        if (names.length < 2) {
+          return showAlert('اكتب صنفين على الأقل (مفصولين بفاصلة) لتوزيع المبلغ بشكل سليم', 'error');
+        }
+
+        const taxRate = getTaxRate();
+        const targetSubtotal = targetAmount / (1 + taxRate);
+
+        const initial = names.map(name => {
+          const entry = catalog[name];
+          const basePrice = entry ? entry.price : (10 + Math.floor(Math.random() * 30));
+          const unit = entry ? entry.unit : 'عدد';
+          return { name, qty: 1, price: basePrice, unit, isLocked: false };
         });
 
-        listEl.querySelectorAll('.lock-btn').forEach(btn => {
+        const dist = distributeBudget(initial, targetSubtotal);
+        if (dist.error) return showAlert(dist.error, 'error');
+
+        targetAmountGlobal = targetAmount;
+        billItems = dist.items;
+        editingIndex = -1;
+        refreshAll();
+      }
+
+      function rebalanceCurrentBill(candidateItems) {
+        if (targetAmountGlobal <= 0) {
+          billItems = candidateItems;
+          refreshAll();
+          return true;
+        }
+        const taxRate = getTaxRate();
+        const targetSubtotal = targetAmountGlobal / (1 + taxRate);
+        const lockedTotal = candidateItems
+          .filter(i => i.isLocked)
+          .reduce((s, i) => s + i.qty * i.price, 0);
+        const remaining = targetSubtotal - lockedTotal;
+
+        if (remaining < -1e-6) {
+          showAlert('خطأ: قيمة الأصناف المعدلة/المقفولة تخطت إجمالي الفاتورة المستهدف!', 'error');
+          return false;
+        }
+
+        const unlocked = candidateItems.filter(i => !i.isLocked);
+        if (unlocked.length === 0) {
+          billItems = candidateItems;
+          refreshAll();
+          return true;
+        }
+
+        if (remaining <= 1e-6) {
+          showAlert('لم يتبقَ مبلغ كافٍ لتوزيعه على باقي الأصناف المفتوحة!', 'error');
+          return false;
+        }
+
+        const dist = distributeBudget(unlocked, remaining);
+        if (dist.error) {
+          showAlert(dist.error, 'error');
+          return false;
+        }
+
+        let uIdx = 0;
+        billItems = candidateItems.map(item => item.isLocked ? item : dist.items[uIdx++]);
+        refreshAll();
+        return true;
+      }
+
+      function renderCatalogChips() {
+        catalogChips.innerHTML = '';
+        Object.keys(catalog).forEach(name => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'chip';
+          btn.textContent = '+ ' + name;
           btn.addEventListener('click', () => {
-            const idx = Number(btn.getAttribute('data-idx'));
-            items[idx].locked = !items[idx].locked;
-            render();
+            const current = parseItemNames(inputAutoItems.value);
+            if (!current.includes(name)) {
+              current.push(name);
+              inputAutoItems.value = current.join('، ');
+            }
+          });
+          catalogChips.appendChild(btn);
+        });
+      }
+
+      function renderCatalogTable() {
+        catalogTableBody.innerHTML = '';
+        Object.entries(catalog).forEach(([name, info]) => {
+          const tr = document.createElement('tr');
+          tr.innerHTML = `
+            <td><strong>${name}</strong></td>
+            <td class="mono">${Number(info.price).toFixed(2)}</td>
+            <td>${info.unit}</td>
+            <td><button type="button" class="btn btn-danger btn-sm" data-del="${name}">حذف</button></td>
+          `;
+          catalogTableBody.appendChild(tr);
+        });
+
+        catalogTableBody.querySelectorAll('[data-del]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const key = btn.getAttribute('data-del');
+            delete catalog[key];
+            saveCatalog();
+          });
+        });
+      }
+
+      function formatReceiptText() {
+        if (!billItems.length) return 'أضف أصنافاً لتبدأ...';
+        const taxRate = getTaxRate();
+        const subtotal = billItems.reduce((s, i) => s + i.qty * i.price, 0);
+        const tax = subtotal * taxRate;
+        const grand = subtotal + tax;
+
+        let out = '================================\n';
+        out += ' فاتورة كاشير بلس \n';
+        out += '================================\n\n';
+
+        billItems.forEach(item => {
+          const lockSym = item.isLocked ? ' 🔒' : '';
+          const qtyStr = isIntegerUnit(item.unit) ? item.qty.toFixed(0) : item.qty.toFixed(2);
+          const total = item.qty * item.price;
+          out += `الصنف: ${item.name}${lockSym}\n`;
+          out += `الكمية: ${qtyStr} ${item.unit} | السعر: ${item.price.toFixed(2)}\n`;
+          out += `الإجمالي: ${total.toFixed(2)}\n`;
+          out += '--------------------------------\n';
+        });
+
+        out += `\nإجمالي (بدون ضريبة): ${subtotal.toFixed(2)}\n`;
+        if (taxRate > 0) {
+          const pctStr = Number((taxRate * 100).toFixed(2));
+          out += `الضريبة (${pctStr}%): ${tax.toFixed(2)}\n`;
+        } else {
+          out += 'الضريبة: معفى (0%)\n';
+        }
+        out += `الإجمالي النهائي: ${grand.toFixed(2)}\n`;
+        return out;
+      }
+
+      function refreshAll() {
+        billItemsList.innerHTML = '';
+        itemsCountBadge.textContent = billItems.length + ' أصناف';
+        emptyItemsMsg.style.display = billItems.length ? 'none' : 'block';
+
+        billItems.forEach((item, index) => {
+          const li = document.createElement('li');
+          li.className = 'bill-item-card' + (item.isLocked ? ' locked' : '');
+          const qtyStr = isIntegerUnit(item.unit) ? item.qty.toFixed(0) : item.qty.toFixed(2);
+          const lineTotal = (item.qty * item.price).toFixed(2);
+
+          let editHtml = '';
+          if (editingIndex === index) {
+            editHtml = `
+              <div class="item-edit-inline">
+                <input type="number" step="any" min="0.01" class="input mono" id="editQty_${index}" value="${qtyStr}" aria-label="الكمية الجديدة" />
+                <input type="number" step="any" min="0.01" class="input mono" id="editPrice_${index}" value="${item.price.toFixed(2)}" aria-label="السعر الجديد" />
+                <select class="select" id="editUnit_${index}" aria-label="الوحدة">
+                  <option value="عدد" ${item.unit === 'عدد' ? 'selected' : ''}>عدد</option>
+                  <option value="قطعة" ${item.unit === 'قطعة' ? 'selected' : ''}>قطعة</option>
+                  <option value="كجم" ${item.unit === 'كجم' ? 'selected' : ''}>كجم</option>
+                  <option value="لتر" ${item.unit === 'لتر' ? 'selected' : ''}>لتر</option>
+                </select>
+                <button type="button" class="btn btn-primary btn-sm" data-save="${index}">حفظ ✔️</button>
+              </div>
+            `;
+          }
+
+          li.innerHTML = `
+            <div class="item-top">
+              <span class="item-title">${item.name} ${item.isLocked ? '🔒' : ''}</span>
+              <span class="item-total-badge">${lineTotal} ج.م</span>
+            </div>
+            <div class="item-sub">الكمية: <strong>${qtyStr} ${item.unit}</strong> × السعر: <strong>${item.price.toFixed(2)}</strong></div>
+            <div class="item-actions">
+              <button type="button" class="btn btn-blue btn-sm" data-edit="${index}">✏️ تعديل</button>
+              <button type="button" class="btn btn-secondary btn-sm" data-lock="${index}">${item.isLocked ? '🔒 مقفول (اضغط للفتح)' : '🔓 قفل الصنف'}</button>
+              <button type="button" class="btn btn-danger btn-sm" data-remove="${index}">🗑️ حذف</button>
+            </div>
+            ${editHtml}
+          `;
+          billItemsList.appendChild(li);
+        });
+
+        // Wire item buttons
+        billItemsList.querySelectorAll('[data-edit]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const idx = Number(btn.getAttribute('data-edit'));
+            editingIndex = (editingIndex === idx) ? -1 : idx;
+            refreshAll();
           });
         });
 
-        const tax = subtotal * TAX_RATE;
-        const grand = subtotal + tax;
-        subEl.textContent = subtotal.toFixed(2);
-        taxEl.textContent = tax.toFixed(2);
-        grandEl.textContent = grand.toFixed(2) + ' ج.م';
+        billItemsList.querySelectorAll('[data-save]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const idx = Number(btn.getAttribute('data-save'));
+            const q = parseFloat(document.getElementById('editQty_' + idx).value);
+            const p = parseFloat(document.getElementById('editPrice_' + idx).value);
+            const u = document.getElementById('editUnit_' + idx).value;
+            if (!Number.isFinite(q) || q <= 0 || !Number.isFinite(p) || p <= 0) {
+              return showAlert('الكمية والسعر يجب أن يكونا أكبر من صفر', 'error');
+            }
+            const copy = billItems.slice();
+            copy[idx] = Object.assign({}, copy[idx], { qty: q, price: p, unit: u, isLocked: true });
+            editingIndex = -1;
+            if (rebalanceCurrentBill(copy)) {
+              showAlert('تم تعديل الصنف وإعادة موازنة الفاتورة ✅', 'success');
+            }
+          });
+        });
+
+        billItemsList.querySelectorAll('[data-lock]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const idx = Number(btn.getAttribute('data-lock'));
+            billItems[idx].isLocked = !billItems[idx].isLocked;
+            refreshAll();
+          });
+        });
+
+        billItemsList.querySelectorAll('[data-remove]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const idx = Number(btn.getAttribute('data-remove'));
+            const copy = billItems.slice();
+            copy.splice(idx, 1);
+            editingIndex = -1;
+            if (!copy.length) {
+              billItems = [];
+              targetAmountGlobal = 0;
+              refreshAll();
+              return;
+            }
+            if (targetAmountGlobal > 0 && copy.some(i => !i.isLocked)) {
+              rebalanceCurrentBill(copy);
+            } else {
+              billItems = copy;
+              refreshAll();
+            }
+          });
+        });
+
+        receiptOutput.textContent = formatReceiptText();
       }
 
-      form.addEventListener('submit', function (e) {
+      // Events
+      autoForm.addEventListener('submit', e => {
         e.preventDefault();
-        distribute( parseFloat(targetInput.value) );
+        const target = parseFloat(inputTargetAmount.value);
+        const names = parseItemNames(inputAutoItems.value);
+        generateAutoBill(target, names);
       });
 
-      distribute(5000);
+      chkTax.addEventListener('change', () => {
+        inputTaxRate.disabled = !chkTax.checked;
+        inputTaxRate.style.opacity = chkTax.checked ? '1' : '0.5';
+        refreshAll();
+      });
+
+      inputTaxRate.addEventListener('input', () => {
+        refreshAll();
+      });
+
+      manualName.addEventListener('change', () => {
+        const entry = catalog[manualName.value.trim()];
+        if (entry) {
+          if (!manualPrice.value) manualPrice.value = entry.price;
+          manualUnit.value = entry.unit;
+        }
+      });
+
+      manualForm.addEventListener('submit', e => {
+        e.preventDefault();
+        const name = manualName.value.trim();
+        const qty = parseFloat(manualQty.value);
+        const price = parseFloat(manualPrice.value);
+        const unit = manualUnit.value;
+        if (!name || !Number.isFinite(qty) || qty <= 0 || !Number.isFinite(price) || price <= 0) {
+          return showAlert('رجاءً أدخل بيانات صحيحة للصنف اليدوي', 'error');
+        }
+        billItems.push({ name, qty, price, unit, isLocked: true });
+        manualName.value = '';
+        manualQty.value = '';
+        manualPrice.value = '';
+        refreshAll();
+        showAlert('تمت إضافة الصنف للفاتورة ✅', 'success');
+      });
+
+      btnClearAll.addEventListener('click', () => {
+        billItems = [];
+        targetAmountGlobal = 0;
+        editingIndex = -1;
+        inputTargetAmount.value = '';
+        inputAutoItems.value = '';
+        refreshAll();
+        showAlert('تم مسح الفاتورة وبدء فاتورة جديدة 🗑️', 'success');
+      });
+
+      btnCopyReceipt.addEventListener('click', async () => {
+        if (!billItems.length) return showAlert('لا توجد فاتورة لنسخها حالياً', 'error');
+        try {
+          await navigator.clipboard.writeText(receiptOutput.textContent);
+          showAlert('تم نسخ الفاتورة إلى الحافظة 📋', 'success');
+        } catch (_) {
+          showAlert('تعذر النسخ التلقائي — حدد النص وانسخه يدوياً', 'error');
+        }
+      });
+
+      btnShareReceipt.addEventListener('click', async () => {
+        if (!billItems.length) return showAlert('لا توجد فاتورة لمشاركتها حالياً', 'error');
+        const text = receiptOutput.textContent;
+        if (navigator.share) {
+          try {
+            await navigator.share({ title: 'فاتورة كاشير بلس', text });
+            return;
+          } catch (_) {}
+        }
+        window.open('https://wa.me/?text=' + encodeURIComponent(text), '_blank', 'noopener');
+      });
+
+      btnOpenCatalog.addEventListener('click', () => {
+        renderCatalogTable();
+        catalogModal.classList.add('open');
+      });
+
+      btnCloseCatalog.addEventListener('click', () => {
+        catalogModal.classList.remove('open');
+      });
+
+      catalogModal.addEventListener('click', e => {
+        if (e.target === catalogModal) catalogModal.classList.remove('open');
+      });
+
+      catalogAddForm.addEventListener('submit', e => {
+        e.preventDefault();
+        const name = catName.value.trim();
+        const price = parseFloat(catPrice.value);
+        const unit = catUnit.value;
+        if (!name || !Number.isFinite(price) || price <= 0) return;
+        catalog[name] = { price, unit };
+        catName.value = '';
+        catPrice.value = '';
+        saveCatalog();
+        showAlert('تم حفظ الصنف في الكتالوج ✅', 'success');
+      });
+
+      btnResetCatalog.addEventListener('click', () => {
+        catalog = JSON.parse(JSON.stringify(DEFAULT_CATALOG));
+        saveCatalog();
+        showAlert('تمت استعادة الكتالوج الافتراضي', 'success');
+      });
+
+      // Init
+      renderCatalogChips();
+      generateAutoBill(5000, parseItemNames(inputAutoItems.value));
     })();
   </script>
 </body>
