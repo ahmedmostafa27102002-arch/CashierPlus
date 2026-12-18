@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:background="@color/bg_input"
+    android:padding="12dp"
+    android:layout_marginBottom="8dp"
+    android:layoutDirection="rtl">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical">
+
+        <TextView
+            android:id="@+id/tvRowItemName"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:textColor="@color/text_primary"/>
+
+        <TextView
+            android:id="@+id/tvRowItemTotal"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textSize="15sp"
+            android:textStyle="bold"
+            android:textColor="@color/accent_emerald_dark"/>
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/tvRowItemDetails"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textSize="14sp"
+        android:textColor="@color/text_secondary"
+        android:layout_marginTop="4dp"
+        android:layout_marginBottom="8dp"/>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal">
+
+        <Button
+            android:id="@+id/btnRowEdit"
+            android:layout_width="0dp"
+            android:layout_height="40dp"
+            android:layout_weight="1"
+            android:text="@string/btn_row_edit"
+            android:textSize="13sp"
+            android:textColor="@color/text_on_accent"
+            android:backgroundTint="@color/accent_blue"
+            android:layout_marginEnd="4dp"
+            android:padding="0dp"/>
+
+        <Button
+            android:id="@+id/btnRowLock"
+            android:layout_width="0dp"
+            android:layout_height="40dp"
+            android:layout_weight="1"
+            android:text="@string/btn_row_lock"
+            android:textSize="13sp"
+            android:textColor="@color/text_on_accent"
+            android:backgroundTint="@color/accent_gray"
+            android:layout_marginHorizontal="4dp"
+            android:padding="0dp"/>
+
+        <Button
+            android:id="@+id/btnRowDelete"
+            android:layout_width="0dp"
+            android:layout_height="40dp"
+            android:layout_weight="1"
+            android:text="@string/btn_row_delete"
+            android:textSize="13sp"
+            android:textColor="@color/text_on_accent"
+            android:backgroundTint="@color/accent_red"
+            android:layout_marginStart="4dp"
+            android:padding="0dp"/>
+    </LinearLayout>
+
+</LinearLayout>

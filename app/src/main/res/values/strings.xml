@@ -1,0 +1,44 @@
+<resources>
+    <string name="app_name">Cashier Plus</string>
+
+    <!-- Main UI -->
+    <string name="btn_manage_catalog">📦 الكتالوج والأسعار</string>
+    <string name="btn_clear_bill">🗑️ فاتورة جديدة</string>
+
+    <string name="section_auto_title">🪄 التقفيل التلقائي وإعدادات الضريبة</string>
+    <string name="label_tax_switch">تفعيل الضريبة (%)</string>
+    <string name="default_tax_rate">14</string>
+    <string name="hint_target_amount">المبلغ النهائي المطلوب (مثال: 5000)</string>
+    <string name="hint_auto_items">الأصناف (مثال: شاي، سكر، بسكويت)</string>
+    <string name="btn_auto_generate">إنشاء فاتورة تلقائية</string>
+
+    <string name="section_items_title">📋 أصناف الفاتورة الحالية</string>
+    <string name="empty_items_message">لا توجد أصناف بعد. أنشئ فاتورة تلقائية أو أضف أصنافاً يدوياً.</string>
+
+    <string name="section_manual_title">✍️ الإدخال اليدوي</string>
+    <string name="hint_item_name">اسم الصنف</string>
+    <string name="hint_item_qty">الكمية</string>
+    <string name="hint_item_price">السعر</string>
+    <string name="btn_add_item">إضافة الصنف ➕</string>
+    <string name="btn_calc_manual">تحديث الفاتورة النهائية 🧾</string>
+
+    <string name="section_receipt_title">شاشة الفاتورة:</string>
+    <string name="receipt_placeholder">أضف أصنافاً لتبدأ...</string>
+    <string name="btn_copy">نسخ 📋</string>
+    <string name="btn_share">مشاركة 📤</string>
+
+    <!-- Item Row -->
+    <string name="btn_row_edit">✏️ تعديل</string>
+    <string name="btn_row_lock">🔓 قفل</string>
+    <string name="btn_row_locked">🔒 مقفول</string>
+    <string name="btn_row_delete">🗑️ حذف</string>
+
+    <!-- Developer Info -->
+    <string name="dev_section_title">👨‍💻 عن المطور والتواصل</string>
+    <string name="dev_name">الاسم: Ahmed Mostafa</string>
+    <string name="dev_email">البريد: ahmedmostafa27102002@gmail.com</string>
+    <string name="dev_phone">الهاتف: 01143861773</string>
+    <string name="dev_email_raw">ahmedmostafa27102002@gmail.com</string>
+    <string name="dev_phone_raw">01143861773</string>
+    <string name="dev_open_source_note">تطبيق مجاني ومفتوح المصدر (MIT License)</string>
+</resources>
